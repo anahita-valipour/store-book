@@ -1,0 +1,2056 @@
+/* BASE — موبایل (۴۸۰ و پایین‌تر) */
+/* ================ Reset ================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+ul li {
+  list-style: none;
+}
+a {
+  text-decoration: none;
+  color: #000;
+}
+/* ================ Header (هدر، نوار بالا، منو، سرچ) ================ */
+.container {
+  max-width: 480px;
+}
+.menu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 10px 15px;
+}
+.logo {
+  padding: 8px;
+}
+.sarchbar {
+  outline: none;
+  border: none;
+  width: 100%;
+  background-color: #f3f4f6;
+}
+.search-form {
+  display: flex;
+  align-items: center;
+  padding: 15px 38px;
+  gap: 8px;
+  background-color: #f3f4f6;
+  margin: 0 21px;
+}
+/* [CHANGED] عدد سبد خرید حالا نسبت به آیکون سبد جا می‌گیره (cart-link relative است) */
+.cart-link {
+  position: relative;
+  display: block;
+}
+.ziro-shopping {
+  background-color: #000;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  font-size: 12px;
+  border-radius: 10px;
+  top: -8px;
+  right: -10px;
+}
+.sub-menu-wrapper {
+  display: flex;
+}
+.sub-menu {
+  display: none;
+}
+/* [ADDED] این دو المان در موبایل و ۶۴۰ مخفی‌اند تا ۴۸۰ و ۶۴۰ خراب نشن */
+.topbar,
+.main-nav {
+  display: none;
+}
+/* ---------- منوی موبایل (آف‌کانواس): زیر ۷۶۸ ---------- */
+/* قاب کل منو: تمام‌صفحه. فعلاً display: none است؛
+   با JS (کلیک روی همبرگر) display رو عوض کن (مثلاً block) تا باز بشه */
+.mobile-menu {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+}
+/* پس‌زمینهٔ تیره (کلیک روش منو رو می‌بنده) */
+.mobile-menu__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+}
+/* پنل سفید سمت چپ */
+.mobile-menu__panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  width: 58%;
+  min-width: 280px;
+  max-width: 360px;
+  background: #fff;
+}
+.mobile-menu__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 0 0 78px;
+  padding: 0 24px 0 11px;
+  border-bottom: 1px solid #eee;
+}
+.mobile-menu__title {
+  font-size: 22px;
+  text-transform: uppercase;
+}
+.mobile-menu__close {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: #777;
+}
+.mobile-menu__list {
+  flex: 1;
+  padding: 28px 0 20px;
+  overflow-y: auto; /* لیست بلند بود اسکرول می‌خوره */
+}
+.mobile-menu__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 58px;
+  padding: 0 22px 0 18px;
+  font-size: 18px;
+}
+/* ================ Hero slider (اسلایدر بالای صفحه) ================ */
+.featured {
+  background: #fff3f3;
+  overflow: hidden;
+  margin-top: 20px;
+}
+.featured__slider {
+  position: relative;
+  padding-bottom: 64px; /* جا برای نقطه‌ها */
+}
+/* عکس بالا، متن پایین */
+.featured__slide {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 24px;
+  padding: 48px 16px 0;
+  text-align: center;
+}
+.featured__img {
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  display: block;
+}
+.featured__content {
+  width: 100%;
+}
+.featured__eyebrow {
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #c9b8b8;
+}
+.featured__title {
+  font-size: 32px;
+  font-weight: 400;
+  margin-top: 8px;
+}
+.featured__btn {
+  display: block;
+  margin-top: 24px;
+  padding: 16px;
+  background: #18171a;
+  color: #fff;
+}
+/* ---------- انیمیشن اسلاید ---------- */
+/* حالت اولیه (قبل از فعال شدن) */
+.featured__eyebrow,
+.featured__title,
+.featured__btn {
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+}
+.featured__img {
+  opacity: 0;
+  transform: translateX(80px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+}
+/* وقتی اسلاید فعال شد */
+.swiper-slide-active .featured__img,
+.swiper-slide-active .featured__eyebrow,
+.swiper-slide-active .featured__title,
+.swiper-slide-active .featured__btn {
+  opacity: 1;
+  transform: none;
+}
+/* پله‌پله آمدن متن‌ها */
+.swiper-slide-active .featured__eyebrow {
+  transition-delay: 0.2s;
+}
+.swiper-slide-active .featured__title {
+  transition-delay: 0.35s;
+}
+.swiper-slide-active .featured__btn {
+  transition-delay: 0.5s;
+}
+/* ================ Pagination نقطه‌ها (مشترک بین اسلایدرها) + انیمیشن ================ */
+.featured .swiper-pagination,
+.bestsellers .swiper-pagination,
+.biographies .swiper-pagination {
+  bottom: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+.featured .swiper-pagination-bullet,
+.bestsellers .swiper-pagination-bullet,
+.biographies .swiper-pagination-bullet {
+  width: 6px;
+  height: 6px;
+  margin: 0 !important;
+  background: #c9b8b8;
+  opacity: 1;
+  position: relative;
+  border: 2px solid transparent;
+  transition:
+    width 0.3s ease,
+    height 0.3s ease,
+    background 0.3s ease,
+    border-color 0.3s ease;
+}
+.featured .swiper-pagination-bullet-active,
+.bestsellers .swiper-pagination-bullet-active,
+.biographies .swiper-pagination-bullet-active {
+  width: 22px;
+  height: 22px;
+  background: transparent;
+  border-color: #18171a;
+  animation: bullet-pop 0.4s ease;
+}
+.featured .swiper-pagination-bullet-active::after,
+.bestsellers .swiper-pagination-bullet-active::after,
+.biographies .swiper-pagination-bullet-active::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: #18171a;
+}
+@keyframes bullet-pop {
+  0% {
+    transform: scale(0.6);
+  }
+  60% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+/* ================ Featured Categories ================ */
+.Featured-categories {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 40px 16px;
+}
+.categories {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 40px 16px 0;
+}
+/* پایه (۴۸۰): کارت‌ها کنار هم، با اسکرول افقی */
+.categories__grid {
+  display: flex;
+  gap: 20px;
+  margin: 0 -16px; /* تا لبهٔ صفحه کشیده بشه، مثل عکس */
+  padding-bottom: 12px; /* جا برای نوار اسکرول */
+  overflow-x: auto;
+}
+.category {
+  flex: 0 0 85%;
+  max-width: 385px;
+  display: block;
+  padding: 32px 24px;
+}
+.category__icon {
+  display: block;
+}
+.category__title {
+  margin-top: 24px;
+  font-size: 20px;
+  font-weight: 500;
+}
+.category__link {
+  display: inline-block;
+  margin-top: 16px;
+  font-size: 18px;
+}
+/* خط زیر Shop Now: فقط زیر ۷۶۸ */
+.category__link::after {
+  content: "";
+  display: block;
+  width: 50px;
+  height: 2px;
+  margin-top: 10px;
+  background: #18171a;
+}
+/* رنگ هر کارت و آیکونش */
+.category--arts {
+  background: #f8f0fd;
+  color: #18171a;
+}
+.category--arts .category__icon {
+  color: #b100ff;
+}
+.category--food {
+  background: #faf2e8;
+}
+.category--food .category__icon {
+  color: #ff9a00;
+}
+.category--romance {
+  background: #f4e4e3;
+}
+.category--romance .category__icon {
+  color: #f01010;
+}
+.category--health {
+  background: #e5f1f3;
+}
+.category--health .category__icon {
+  color: #1fc6e0;
+}
+.category--biography {
+  background: #fdf4f3;
+}
+.category--biography .category__icon {
+  color: #f78c8c;
+}
+/* ================ Bestselling Books ================ */
+.bestsellers {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 40px 16px;
+}
+/* ---------- تیتر ---------- */
+.bestsellers__head {
+  margin-bottom: 24px;
+}
+.bestsellers__title {
+  font-size: 32px;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+.bestsellers__all {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+/* ---------- اسلایدر و دکمه‌ها ---------- */
+.bestsellers__wrap {
+  position: relative;
+}
+.bestsellers__slider {
+  border: 1px solid #eee;
+}
+.bestsellers__arrow {
+  display: none; /* موبایل: دکمه نداریم */
+}
+/* ---------- کارت کتاب ---------- */
+.book {
+  position: relative;
+  height: auto;
+  padding: 20px 20px 16px;
+  background: #fff;
+}
+.book + .book {
+  border-left: 1px solid #eee;
+}
+.book__img {
+  display: block;
+  width: 100%;
+  max-width: 150px;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  margin: 0 auto 24px;
+}
+.book__format {
+  font-size: 12px;
+  text-transform: uppercase;
+  color: #f75454;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.book__title {
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.5;
+  margin: 6px 0;
+  min-height: 3em; /* همیشه جای ۲ خط، تا کارت‌ها هم‌قد بشن */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.book__author {
+  font-size: 14px;
+  color: #6b6b6b;
+}
+.book__price {
+  margin-top: 8px;
+  font-size: 18px;
+  font-weight: 500;
+}
+.book__old-price {
+  font-size: 12px;
+  font-weight: 400;
+  color: #999;
+  margin-left: 6px;
+}
+/* سبد و قلب: همیشه دیده می‌شن (در همهٔ عرض‌ها، بدون هاور) */
+.book__actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 14px;
+}
+.book__actions button {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #000;
+  cursor: pointer;
+}
+/* ---------- موبایل: نقطه‌ها زیر اسلایدر (نه روی اون) ---------- */
+.bestsellers .swiper-pagination,
+.biographies .swiper-pagination {
+  position: static;
+  margin-top: 24px;
+}
+/* ================ Featured Books ================ */
+.featured-books {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 48px 16px 56px;
+}
+.featured-books__title {
+  text-align: center;
+  font-size: 28px;
+  font-weight: 500;
+}
+/* ---------- تب‌ها (وسط‌چین) ---------- */
+.ftabs {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  margin: 24px 0 28px;
+}
+.ftabs__btn {
+  background: none;
+  border: none;
+  padding: 0 0 8px;
+  font: inherit;
+  font-size: 15px;
+  color: #7c6e77;
+  white-space: nowrap;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+}
+.ftabs__btn.is-active {
+  color: #000;
+  border-bottom-color: #000;
+}
+/* .book__actions  .wishlist-btn, */
+.wishlist-btn.is-active {
+  color: #f75454;
+}
+/* .book .wishlist-btn svg, */
+.wishlist-btn.is-active svg {
+  fill: #f75454;
+}
+/* ---------- گرید ---------- */
+.featured-books__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* ۴۸۰: دوتایی */
+  gap: 1px; /* ۱ پیکسل + پس‌زمینهٔ خاکستری = خط جداکننده */
+  background: #eee;
+  border: 1px solid #eee;
+}
+/* ---------- کارت ---------- */
+.fbook {
+  position: relative;
+  min-width: 0; /* بدون این، عنوان بلند ستون رو پهن می‌کنه */
+  padding: 20px 16px 16px;
+  background: #fff;
+}
+.fbook__img {
+  display: block;
+  width: 100%;
+  max-width: 100px;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  margin: 0 auto 20px;
+  background: #f3f4f6; /* تا عکس نذاشتی هم جای خالی دیده بشه */
+}
+.fbook__format {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: #f75454;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fbook__title {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  margin: 6px 0;
+  min-height: 3em; /* همیشه جای ۲ خط، تا قیمت‌ها هم‌تراز بشن */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.fbook__author {
+  font-size: 13px;
+  color: #6b6b6b;
+}
+.fbook__price {
+  margin-top: 8px;
+  font-size: 17px;
+  font-weight: 500;
+}
+.fbook__old-price {
+  font-size: 12px;
+  font-weight: 400;
+  color: #999;
+  margin-left: 6px;
+}
+/* [CHANGED] .product__actions اضافه شد: دکمه‌های کارت New Releases / History هم‌استایل Featured */
+.fbook__actions,
+.product__actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+}
+.fbook__actions button,
+.product__actions button {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #000;
+  cursor: pointer;
+}
+/* ================ New Releases ================ */
+.new-releases {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 40px 16px;
+}
+/* ---------- تیتر + تب‌ها ---------- */
+.new-releases__head {
+  margin-bottom: 20px;
+}
+.new-releases__title {
+  font-size: 24px;
+  font-weight: 500;
+  margin-bottom: 16px;
+}
+.tabs {
+  display: flex;
+  gap: 28px;
+  overflow-x: auto;
+}
+.tabs__btn {
+  background: none;
+  border: none;
+  padding: 0 0 8px;
+  font: inherit;
+  font-size: 15px;
+  color: #6b6b6b;
+  white-space: nowrap;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+}
+.tabs__btn.is-active {
+  color: #000;
+  border-bottom-color: #000;
+}
+/* ---------- گرید ---------- */
+.new-releases__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(8px, 1.2vw, 14px);
+  background: #fff;
+}
+/* ---------- بنر صورتی ---------- */
+.promo {
+  grid-column: 1 / -1; /* موبایل: تمام‌عرض و اولین */
+  background: #fff3f3;
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.promo__img {
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+}
+.promo__line1 {
+  font-size: 36px;
+}
+.promo__line2 {
+  font-size: 44px;
+  color: #f75454;
+}
+.promo__line3 {
+  font-size: 24px;
+  text-transform: uppercase;
+  color: #bfb3b3;
+  margin-top: 8px;
+}
+.promo__btn {
+  display: inline-block;
+  margin-top: 24px;
+  padding: 16px 44px;
+  background: #f75454;
+  color: #fff;
+}
+/* ---------- کارت کتاب ---------- */
+.new-releases__grid > .product {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid #eee;
+  padding: clamp(10px, 1.3vw, 16px);
+  overflow-wrap: anywhere;
+}
+.new-releases__grid .product__actions {
+  margin-top: auto;
+  margin-bottom: 20px;
+}
+.new-releases__grid .product__img {
+  display: block;
+  width: 100%;
+  max-width: 128px;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  object-fit: contain;
+  margin: 0 auto 12px;
+}
+.product__format {
+  font-size: 12px;
+  text-transform: uppercase;
+  color: #f75454;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.product__title {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.5;
+  margin: 6px 0;
+}
+.product__author {
+  font-size: 13px;
+  color: #6b6b6b;
+}
+.product__price {
+  margin-top: 8px;
+  font-size: 18px;
+  font-weight: 500;
+}
+.product__old-price {
+  font-size: 12px;
+  color: #999;
+  margin-left: 6px;
+}
+/* ================ تیتر مشترک (Biographies + Authors) ================ */
+.section-head {
+  margin-bottom: 24px;
+}
+.section-head__title {
+  font-size: 28px;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+.section-head__all {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+/* ================ Biographies Books ================ */
+.biographies {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 40px 16px 0;
+}
+.biographies__slider {
+  border: 1px solid #eee;
+}
+.bio {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  height: auto;
+  padding: 24px 16px;
+  background: #fff;
+}
+.bio + .bio {
+  border-left: 1px solid #eee;
+}
+.bio__img {
+  flex: 0 0 90px; /* عرض ثابت، کوچیک نشه */
+  width: 90px;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}
+.bio__info {
+  min-width: 0; /* بدون این، عنوان بلند از کارت بیرون می‌زنه */
+}
+.bio__format {
+  font-size: 12px;
+  text-transform: uppercase;
+  color: #f75454;
+}
+.bio__title {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  margin: 6px 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.bio__author {
+  font-size: 13px;
+  color: #6b6b6b;
+}
+.bio__price {
+  margin-top: 8px;
+  font-size: 18px;
+  font-weight: 500;
+}
+.bio__old-price {
+  font-size: 12px;
+  font-weight: 400;
+  color: #999;
+  margin-left: 6px;
+}
+/* ================ Favorite Authors ================ */
+.authors {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 48px 16px 56px;
+}
+.authors__wrap {
+  --avatar: 124px; /* اندازهٔ دایره؛ دکمه‌ها از روی همین وسط‌چین می‌شن */
+  position: relative;
+  padding: 0 56px; /* جا برای دکمه‌ها */
+}
+.author {
+  text-align: center;
+}
+.author__img {
+  display: block;
+  width: var(--avatar);
+  height: var(--avatar);
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 0 auto 24px;
+}
+.author__name {
+  font-size: 16px;
+  font-weight: 500;
+}
+.Published__books {
+  margin-top: 4px;
+  font-size: 14px;
+  color: #6b6b6b;
+}
+/* دکمه‌ها: وسطِ دایره، نه وسطِ کل کارت */
+.authors__arrow {
+  position: absolute;
+  top: calc(var(--avatar) / 2);
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  background: #fff;
+  color: #000;
+  border: 1px solid #ccc;
+  cursor: pointer;
+  z-index: 2;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+.authors__arrow--prev {
+  left: 0;
+}
+.authors__arrow--next {
+  right: 0;
+}
+.authors__arrow:hover {
+  background: #000;
+  color: #fff;
+  border-color: #000;
+}
+.authors__arrow\.swiper-button-disabled {
+  opacity: 0.35;
+  pointer-events: none;
+}
+/* ================ Footer (خبرنامه + فوتر + نوار پایین) ================ */
+/* ---------- ۱) خبرنامه ---------- */
+.newsletter {
+  margin-top: 40px;
+  padding: 56px 16px;
+  border-top: 1px solid #eee;
+  text-align: center;
+}
+.newsletter__title {
+  font-size: 28px;
+  font-weight: 500;
+}
+.newsletter__text {
+  max-width: 520px;
+  margin: 12px auto 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #7c6e77;
+}
+.newsletter__form {
+  display: flex;
+  flex-direction: column; /* موبایل: فیلد بالا، دکمه زیرش، هر دو تمام‌عرض */
+  gap: 16px;
+  max-width: 1000px;
+  margin: 32px auto 0;
+}
+.newsletter__input {
+  width: 100%;
+  height: 56px;
+  padding: 0 20px;
+  border: 1px solid #18171a;
+  font: inherit;
+  font-size: 16px;
+  outline: none;
+}
+.newsletter__input::placeholder {
+  color: #8a8a8a;
+}
+.newsletter__input:focus-visible {
+  box-shadow: 0 0 0 3px rgba(24, 23, 26, 0.2);
+}
+.newsletter__btn {
+  height: 56px;
+  padding: 0 40px;
+  border: none;
+  background: #18171a;
+  color: #fff;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+/* ---------- ۲) بدنهٔ فوتر ---------- */
+.footer {
+  padding: 40px 16px 24px;
+}
+.footer__grid {
+  display: grid;
+  grid-template-columns: 1fr; /* موبایل: همه زیر هم */
+  gap: 40px;
+}
+/* ستون برند */
+.footer__logo {
+  display: inline-block;
+}
+.footer__logo-svg {
+  display: block;
+  width: 170px;
+  height: auto;
+}
+.footer__address {
+  margin-top: 28px;
+  font-style: normal; /* مرورگر به‌طور پیش‌فرض کج می‌کنه */
+  font-size: 16px;
+  line-height: 1.6;
+}
+.footer__contact {
+  margin-top: 24px;
+  font-size: 16px;
+  line-height: 1.8;
+}
+.footer__social {
+  display: flex;
+  gap: 32px;
+  margin-top: 28px;
+}
+.footer__social a {
+  display: block;
+}
+/* ستون‌های لینک */
+.footer__heading {
+  font-size: 20px;
+  font-weight: 400;
+}
+.footer__list {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin-top: 24px;
+}
+.footer__list a {
+  font-size: 16px;
+  color: #7c6e77;
+  transition: color 0.2s ease;
+}
+.footer__list a:hover {
+  color: #000;
+}
+/* ---------- ۳) نوار پایین ---------- */
+.footer-bottom {
+  display: flex;
+  flex-direction: column; /* موبایل: همه وسط‌چین و زیر هم */
+  align-items: center;
+  gap: 20px;
+  padding: 24px 16px 32px;
+  border-top: 1px solid #eee;
+  text-align: center;
+}
+.footer-bottom__right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+.footer-bottom__pay {
+  display: flex;
+  flex-wrap: wrap; /* اگر جا نشد بره خط بعد */
+  justify-content: center;
+  align-items: center;
+  gap: 16px 24px;
+}
+.footer-bottom__pay img {
+  display: block;
+  height: 24px;
+  width: auto;
+}
+.footer-bottom__selects {
+  display: flex;
+  gap: 12px;
+}
+.footer-bottom__select {
+  height: 56px;
+  padding: 0 44px 0 24px;
+  border: 1px solid #eee;
+  border-radius: 0;
+  background: #fff
+    url("data:image/svg+xml,%3Csvg xmlns='http\://www\.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+    no-repeat right 18px center;
+  font: inherit;
+  font-size: 16px;
+  -webkit-appearance: none;
+  appearance: none; /* فلش پیش‌فرض مرورگر حذف، فلش خودمون */
+  cursor: pointer;
+}
+/* ======================================================================
+   ۲) از ۶۴۰ به بالا
+   ====================================================================== */
+@media (min-width: 640px) {
+  /* ===== Header (هدر، نوار بالا، منو، سرچ) ===== */
+  .container {
+    max-width: 640px;
+  }
+  /* ===== Hero slider (اسلایدر بالای صفحه) ===== */
+  .featured__slide {
+    padding: 64px 32px 0;
+    gap: 32px;
+  }
+  .featured__img {
+    max-width: 640px;
+  }
+  .featured__eyebrow {
+    font-size: 16px;
+  }
+  .featured__title {
+    font-size: 44px;
+  }
+  .featured__btn {
+    display: inline-block;
+    padding: 18px 56px;
+  }
+  /* ===== Featured Categories ===== */
+  .categories__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin: 0;
+    padding-bottom: 0;
+    overflow: visible;
+  }
+  .category {
+    max-width: none;
+  }
+  /* ===== Featured Books ===== */
+  .featured-books {
+    padding: 56px 32px 64px;
+  }
+  .featured-books__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .ftabs {
+    gap: 40px;
+  }
+  /* ===== Footer (خبرنامه + فوتر + نوار پایین) ===== */
+  .newsletter {
+    padding: 72px 32px;
+  }
+  .newsletter__title {
+    font-size: 32px;
+  }
+  .newsletter__form {
+    flex-direction: row; /* فیلد و دکمه کنار هم */
+  }
+  .newsletter__input {
+    flex: 1;
+    min-width: 0; /* بدون این، فیلد از ردیف بیرون می‌زنه */
+  }
+  .newsletter__btn {
+    flex: 0 0 auto;
+    padding: 0 48px;
+  }
+  .footer {
+    padding: 48px 32px 24px;
+  }
+  .footer__grid {
+    grid-template-columns: repeat(2, 1fr); /* لینک‌ها ۲ ستون */
+    gap: 40px 24px;
+  }
+  .footer__brand {
+    grid-column: 1 / -1; /* برند تمام‌عرض بالا */
+  }
+  .footer-bottom {
+    padding: 24px 32px 32px;
+  }
+}
+/* ======================================================================
+   ۳) از ۷۶۸ به بالا
+   ====================================================================== */
+@media (min-width: 768px) {
+  /* ===== Header (هدر، نوار بالا، منو، سرچ) ===== */
+  .container {
+    max-width: 768px;
+  }
+  /* [ADDED] هدر بیرونی = گرید: ردیف ۱ نوار بالا، ردیف ۲ منو، ردیف ۳ سرچ */
+  .site-header {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: 48px auto auto;
+    align-items: center;
+    padding: 0 24px;
+    border-bottom: 1px solid #eee;
+    /* [ADDED] خط زیر نوار بالایی */
+    background: linear-gradient(#eee, #eee) 0 48px / 100% 1px no-repeat;
+  }
+  /* [ADDED] پوشش‌های میانی حذف می‌شن تا بچه‌هاشون مستقیم آیتم گرید بشن */
+  .site-header .container,
+  .header-top,
+  .menu {
+    display: contents;
+  }
+  /* [ADDED] ردیف ۱ چپ: Can we help you + تلفن */
+  .topbar {
+    display: flex;
+    align-items: center;
+    gap: 48px;
+    grid-row: 1;
+    grid-column: 1;
+    font-size: 16px;
+  }
+  .topbar__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  /* ردیف ۱ راست: آیکون‌ها */
+  .nav-left {
+    grid-row: 1;
+    grid-column: 2;
+    justify-self: end;
+  }
+  .sub-menu-wrapper {
+    gap: 28px;
+    align-items: center;
+  }
+  .sub-menu {
+    display: flex;
+    align-items: center;
+  }
+  /* [ADDED] ترتیب آیکون‌ها مثل طرح: لوکیشن، مقایسه، قلب، کاربر، سبد */
+  .sub-menu-wrapper li:nth-child(5) {
+    order: 1;
+  }
+  .sub-menu-wrapper li:nth-child(4) {
+    order: 2;
+  }
+  .sub-menu-wrapper li:nth-child(3) {
+    order: 3;
+  }
+  .sub-menu-wrapper li:nth-child(1) {
+    order: 4;
+  }
+  .sub-menu-wrapper li:nth-child(2) {
+    order: 5;
+  }
+  /* [ADDED] ردیف ۲ چپ: همبرگر + لوگو */
+  .nav-right {
+    grid-row: 2;
+    grid-column: 1;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    padding: 20px 0;
+  }
+  /* [ADDED] ردیف ۲: لینک‌های منو */
+  .main-nav {
+    display: block;
+    grid-row: 2;
+    grid-column: 2;
+    padding-left: 32px;
+  }
+  .main-nav__list {
+    display: flex;
+    gap: clamp(20px, 3vw, 56px);
+  }
+  .main-nav__list a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 16px;
+    font-weight: 500;
+  }
+  /* [ADDED] ردیف ۳ (۷۶۸ تا ۱۱۹۹): سرچ تمام‌عرض زیر منو */
+  .search-form {
+    grid-row: 3;
+    grid-column: 1 / -1;
+    margin: 0 0 16px;
+    padding: 18px 24px;
+  }
+  /* منوی موبایل از ۷۶۸ به بعد نداریم (لینک‌ها توی خود هدر هستن) */
+  .mobile-menu {
+    display: none !important;
+  }
+  /* ===== Featured Categories ===== */
+  .categories {
+    padding: 48px 24px 0;
+  }
+  .categories__grid {
+    grid-template-columns: repeat(2, 1fr); /* دقیقاً ۲ کارت در هر ردیف */
+    gap: 24px;
+  }
+  .category {
+    padding: 48px;
+  }
+  .category__link::after {
+    display: none;
+  }
+  /* ===== Bestselling Books ===== */
+  .bestsellers {
+    padding: 48px 24px;
+  }
+  .bestsellers__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .bestsellers__title {
+    margin-bottom: 0;
+  }
+  .bestsellers__wrap {
+    padding: 0 56px; /* جا برای دکمه‌ها دو طرف */
+  }
+  .bestsellers__arrow {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    background: #fff;
+    color: #000;
+    border: 1px solid #ccc;
+    cursor: pointer;
+    z-index: 2;
+    transition:
+      background 0.25s ease,
+      color 0.25s ease,
+      border-color 0.25s ease;
+  }
+  .bestsellers__arrow--prev {
+    left: 0;
+  }
+  .bestsellers__arrow--next {
+    right: 0;
+  }
+  /* هاور: مشکی */
+  .bestsellers__arrow:hover {
+    background: #000;
+    color: #fff;
+    border-color: #000;
+  }
+  /* وقتی به اول یا آخر رسیدیم */
+  .bestsellers__arrow\.swiper-button-disabled {
+    opacity: 0.35;
+    pointer-events: none;
+  }
+  /* نقطه‌ها فقط موبایل */
+  .bestsellers .swiper-pagination {
+    display: none;
+  }
+  /* ===== Featured Books ===== */
+  .featured-books__title {
+    font-size: 32px;
+  }
+  .featured-books__grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  /* ===== New Releases ===== */
+  .new-releases {
+    padding: 48px 24px;
+  }
+  .new-releases__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .new-releases__title {
+    font-size: 30px;
+    margin-bottom: 0;
+  }
+  .tabs {
+    gap: 40px;
+  }
+  /* ===== تیتر مشترک (Biographies + Authors) ===== */
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .section-head__title {
+    font-size: 32px;
+    margin-bottom: 0;
+  }
+  /* ===== Biographies Books ===== */
+  .biographies {
+    padding: 48px 24px 0;
+  }
+  .bio__img {
+    flex-basis: 100px;
+    width: 100px;
+  }
+  /* ===== Favorite Authors ===== */
+  .authors {
+    padding: 56px 24px 64px;
+  }
+  /* ===== Footer (خبرنامه + فوتر + نوار پایین) ===== */
+  .newsletter__title {
+    font-size: 36px;
+  }
+  .newsletter__input,
+  .newsletter__btn {
+    height: 64px;
+  }
+  .footer__grid {
+    grid-template-columns: repeat(4, 1fr); /* لینک‌ها ۴ ستون */
+  }
+  /* نوار پایین: متن چپ، کارت‌ها و انتخاب‌ها راست */
+  .footer-bottom {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+  }
+  .footer-bottom__right {
+    flex-direction: row;
+    gap: 32px;
+  }
+  .footer-bottom__pay {
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+  }
+}
+/* [REMOVED] بلوک «۳-ب» (هاور آیکون‌های سبد و قلب در Best Selling) حذف شد */
+/* ======================================================================
+   ۴) از ۱۰۲۴ به بالا
+   ====================================================================== */
+@media (min-width: 1024px) {
+  /* ===== Hero slider (اسلایدر بالای صفحه) ===== */
+  .featured__slide {
+    flex-direction: row; /* متن چپ، عکس راست */
+    justify-content: space-between;
+    text-align: left;
+    padding: 80px 76px 0;
+    gap: 48px;
+  }
+  .featured__content {
+    flex: 0 0 42%;
+    width: auto;
+  }
+  .featured__img {
+    flex: 0 0 52%;
+    max-width: 52%;
+  }
+  .featured__title {
+    font-size: 56px;
+  }
+  /* ===== Featured Categories ===== */
+  .categories {
+    padding: 48px 56px 0;
+  }
+  .categories__grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+  /* ===== Featured Books ===== */
+  .featured-books {
+    padding: 64px 56px 72px;
+  }
+  /* ===== New Releases ===== */
+  .new-releases {
+    padding: 48px 56px;
+  }
+  .new-releases__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .new-releases__grid:has(> .promo) {
+    grid-template-columns: minmax(0, 2fr) repeat(4, minmax(0, 1fr));
+  }
+  .new-releases__grid:has(> .product:nth-child(6)) > .promo {
+    grid-row: span 2;
+  }
+  .promo {
+    grid-column: auto;
+    align-self: start;
+    padding: clamp(16px, 2.5vw, 32px);
+    overflow-wrap: anywhere;
+  }
+  .promo__line1 {
+    font-size: clamp(24px, 3.4vw, 40px);
+  }
+  .promo__line2 {
+    font-size: clamp(30px, 4.4vw, 52px);
+  }
+  .promo__line3 {
+    font-size: clamp(14px, 2vw, 24px);
+  }
+  .promo__btn {
+    padding: 14px clamp(24px, 3vw, 44px);
+  }
+  .product__title {
+    font-size: clamp(13px, 1.4vw, 15px);
+  }
+  /* ===== Biographies Books ===== */
+  .biographies {
+    padding: 48px 56px 0;
+  }
+  .bio {
+    padding: 28px 28px;
+    gap: 20px;
+  }
+  .bio__img {
+    flex-basis: 112px;
+    width: 112px;
+  }
+  /* ===== Favorite Authors ===== */
+  .authors {
+    padding: 56px 56px 72px;
+  }
+  .authors__wrap {
+    --avatar: 133px;
+  }
+  .authors__arrow {
+    width: 42px;
+    height: 42px;
+  }
+  /* ===== Footer (خبرنامه + فوتر + نوار پایین) ===== */
+  .newsletter {
+    padding: 96px 56px;
+  }
+  .newsletter__input,
+  .newsletter__btn {
+    height: 75px;
+    font-size: 18px;
+  }
+  .newsletter__btn {
+    width: 218px;
+    padding: 0;
+  }
+  .footer {
+    padding: 56px 56px 32px;
+  }
+  .footer__grid {
+    grid-template-columns: 2fr repeat(4, 1fr); /* برند دو برابر پهن‌تر */
+  }
+  .footer__brand {
+    grid-column: auto;
+  }
+  .footer__heading {
+    font-size: 22px;
+  }
+  .footer-bottom {
+    padding: 36px 56px;
+  }
+}
+/* ======================================================================
+   ۴-ب) از ۱۰۲۴ به بالا — فقط وقتی ماوس داریم (هاور)
+   ====================================================================== */
+
+
+/* ======================================================================
+   ۵) از ۱۲۰۰ به بالا
+   ====================================================================== */
+@media (min-width: 1200px) {
+  /* ===== Header (هدر، نوار بالا، منو، سرچ) ===== */
+  .site-header {
+    grid-template-columns: auto 1fr minmax(300px, 34%);
+    grid-template-rows: 48px auto;
+    padding: 0 56px;
+  }
+  .topbar {
+    grid-column: 1 / 3;
+  }
+  .nav-left {
+    grid-column: 3;
+  }
+  .search-form {
+    grid-row: 2;
+    grid-column: 3;
+    margin: 0;
+  }
+  /* ===== Featured Categories ===== */
+  .categories__grid {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 28px;
+  }
+  .category {
+    padding: 40px 32px;
+  }
+  .category__title {
+    font-size: clamp(17px, 1.5vw, 20px);
+  }
+  /* ===== Featured Books ===== */
+  .featured-books__grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+/* ======================================================================
+   ۶) دسترس‌پذیری: کاهش حرکت (باید آخر فایل بمونه)
+   ====================================================================== */
+/* ========== Cart Modal ========== */
+.cart-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+.cart-overlay[hidden] {
+  display: none;
+}
+.cart-modal {
+  width: 100%;
+  max-width: 850px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 4px;
+  padding: 20px;
+  direction: rtl;
+  color: #333;
+}
+/* Header */
+.cart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #e600a9;
+  color: #fff;
+  padding: 15px 20px;
+}
+.cart-header h2 {
+  margin: 0;
+  font-size: 20px;
+}
+.cart-header button {
+  border: none;
+  background: transparent;
+  color: #fff;
+  font-size: 30px;
+  cursor: pointer;
+}
+/* Cart Table */
+.cart-table {
+  width: 100%;
+  margin-top: 20px;
+}
+.cart-table-header {
+  display: grid;
+  grid-template-columns: 80px 2fr 1fr 1fr 1fr 80px;
+  gap: 10px;
+  padding: 15px 5px;
+  background: #f7f7f7;
+  text-align: center;
+  font-weight: bold;
+}
+.cart-items {
+  display: flex;
+  flex-direction: column;
+}
+/* Empty Cart */
+.cart-empty {
+  text-align: center;
+  padding: 30px 10px;
+  color: #888;
+}
+/* Footer */
+.cart-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #eee;
+  margin-top: 20px;
+  padding-top: 20px;
+}
+.cart-footer p {
+  font-weight: bold;
+}
+.cart-footer button {
+  background: #e600a9;
+  color: #fff;
+  border: none;
+  padding: 12px 25px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+.bio .bio__info {
+  flex: 1;
+  min-width: 0;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+}
+.bio .bio__actions {
+  display: flex;
+  direction: ltr;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 12px;
+}
+.bio .bio__actions .pcard__btn {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #111;
+  cursor: pointer;
+}
+.bio .bio__actions svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+.bio .bio__actions .wishlist-btn.is-active {
+  color: #ef5054;
+}
+.bio .bio__actions .wishlist-btn.is-active svg {
+  fill: currentColor;
+}
+/* Responsive */
+@media (max-width: 600px) {
+  .cart-modal {
+    padding: 12px;
+  }
+  .cart-table-header {
+    grid-template-columns: 55px 1.5fr 1fr 1fr;
+    font-size: 11px;
+  }
+  .cart-footer {
+    flex-direction: column;
+    gap: 10px;
+    align-items: stretch;
+  }
+  .cart-footer button {
+    width: 100%;
+  }
+}
+/* Cart Items */
+.cart-items {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.cart-item {
+  display: grid;
+  grid-template-columns: 60px 2fr 1fr 80px 1fr 110px;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 10px;
+  border-bottom: 1px solid #e5e5e5;
+  text-align: center;
+}
+.cart-item img {
+  width: 55px;
+  height: 75px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+.cart-item__title {
+  font-size: 14px;
+  font-weight: 600;
+}
+.cart-item__price,
+.cart-item__subtotal {
+  font-size: 14px;
+  direction: ltr;
+}
+.cart-item__quantity {
+  font-weight: 600;
+}
+.cart-item__actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.cart-item__actions button {
+  border: none;
+  border-radius: 4px;
+  padding: 6px 9px;
+  cursor: pointer;
+  background: #eee;
+  color: #333;
+}
+.cart-item__actions button:hover {
+  background: #ddd;
+}
+.cart-item__actions .remove-book {
+  background: #ffe5e5;
+  color: #c62828;
+}
+@media (max-width: 650px) {
+  .cart-item {
+    grid-template-columns: 45px 1fr 1fr;
+    gap: 10px;
+    font-size: 12px;
+  }
+  .cart-item img {
+    width: 40px;
+    height: 55px;
+  }
+  .cart-item__actions {
+    grid-column: 1 / -1;
+  }
+}
+/* ========== Mini Cart Dropdown (سبد خرید هدر) ========== */
+/* [ADDED] فقط HTML/CSS؛ باز و بسته شدن با JS (attribute hidden) */
+.mini-cart-wrap {
+  position: relative;
+}
+.mini-cart {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  width: 340px;
+  max-width: calc(100vw - 32px);
+  background: #fff;
+  border: 1px solid #eee;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+  color: #18171a;
+  direction: rtl;
+}
+.mini-cart[hidden] {
+  display: none;
+}
+.mini-cart__title {
+  padding: 16px 20px;
+  font-size: 16px;
+  font-weight: 500;
+  border-bottom: 1px solid #eee;
+}
+.mini-cart__items {
+  max-height: 260px;
+  overflow-y: auto;
+}
+.mini-cart__item {
+  display: grid;
+  grid-template-columns: 48px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  border-bottom: 1px solid #eee;
+}
+.mini-cart__img {
+  width: 48px;
+  height: 66px;
+  object-fit: cover;
+}
+.mini-cart__name {
+  font-size: 14px;
+  line-height: 1.5;
+}
+.mini-cart__meta {
+  font-size: 12px;
+  color: #6b6b6b;
+}
+.mini-cart__price {
+  font-size: 14px;
+  font-weight: 500;
+  direction: ltr;
+}
+.mini-cart__empty {
+  padding: 28px 20px;
+  text-align: center;
+  font-size: 14px;
+  color: #6b6b6b;
+}
+.mini-cart__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  border-top: 1px solid #eee;
+  font-weight: 500;
+}
+.mini-cart__btn {
+  padding: 10px 20px;
+  background: #18171a;
+  color: #fff;
+  font-size: 14px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .featured__eyebrow,
+  .featured__title,
+  .featured__btn,
+  .featured__img {
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
+  .featured .swiper-pagination-bullet-active,
+  .bestsellers .swiper-pagination-bullet-active,
+  .biographies .swiper-pagination-bullet-active {
+    animation: none;
+  }
+}
+.category.arts-photography {
+  background-color: #f8f0ff;
+}
+.category.food-drink {
+  background-color: #f7f1e8;
+}
+.category.romance {
+  background-color: #f4e5e5;
+}
+.category.health {
+  background-color: #e4f1f3;
+}
+.category.biography {
+  background-color: #fdf3f3;
+}
+.wishlist-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+#mini-favoriteList {
+  direction: ltr;
+  width: 360px;
+  max-height: min(320px, 60vh);
+  overflow-y: auto;
+  border-radius: 8px;
+}
+#mini-favoriteList .mini-cart__items {
+  max-height: none;
+  overflow: visible;
+}
+#mini-favoriteList .mini-cart__item {
+  grid-template-columns: minmax(0, 1fr) max-content;
+  gap: 12px;
+  padding: 12px 16px;
+}
+#mini-favoriteList .mini-cart__item:has(> .mini-cart__img) {
+  grid-template-columns: 48px minmax(0, 1fr) max-content;
+}
+#mini-favoriteList .mini-cart__item :is(.mini-cart__name, .mini-cart__title) {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+#mini-favoriteList .mini-cart__item .mini-cart__price {
+  grid-column: -2 / -1;
+  grid-row: 1;
+  justify-self: end;
+  white-space: nowrap;
+}
+#mini-favoriteList .mini-cart__item .mini-cart__empty {
+  display: none;
+}
+#mini-favoriteList #wishlist-empty[hidden] {
+  display: none;
+}
+.cart-item__actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.cart-item__actions > button {
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+
+.cart-item__actions .remove-book svg {
+  width: 16px;
+  height: 16px;
+}
+.cart-wrapper {
+  position: relative;
+}
+
+#cart-message {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  z-index: 20;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: #222;
+  color: #fff;
+  font-size: 12px;
+  white-space: nowrap;
+  pointer-events: none;
+
+  opacity: 0;
+  transform: translate(-50%, -5px);
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+#cart-message.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ========== [NEW] زیرمنوی Home + مگا منوی Pages (هاور) ========== */
+/* این بلوک را به آخر style.css و search.css اضافه کن */
+@media (min-width: 768px) {
+  .site-header {
+    position: relative; /* مرجع موقعیت مگا منو */
+    z-index: 50;
+  }
+  /* li ها تا ته ردیف کش میان تا بین لینک و پنل فاصله نیفته */
+  .main-nav {
+    align-self: stretch;
+  }
+  .main-nav__list {
+    height: 100%;
+  }
+  .main-nav__list > li {
+    display: flex;
+    align-items: center;
+  }
+  .has-dropdown {
+    position: relative; /* مرجع Home */
+  }
+  /* .has-mega عمداً static است تا پنل نسبت به هدر پهن بشه */
+
+  .main-nav__list > li > a {
+    transition: color 0.2s ease;
+  }
+  .main-nav__list > li:hover > a,
+  .main-nav__list > li:focus-within > a {
+    color: #f75454;
+  }
+
+  .dropdown,
+  .mega {
+    position: absolute;
+    top: 100%;
+    z-index: 100;
+    background: #fff;
+    border: 1px solid #18171a;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition:
+      opacity 0.2s ease,
+      transform 0.2s ease,
+      visibility 0s linear 0.2s;
+  }
+  li:hover > .dropdown,
+  li:focus-within > .dropdown,
+  li:hover > .mega,
+  li:focus-within > .mega {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+  }
+
+  /* --- Home --- */
+  .dropdown {
+    left: 0;
+    min-width: 240px;
+    padding: 20px 28px;
+  }
+  .main-nav__list .dropdown a {
+    display: block;
+    padding: 9px 0;
+    font-size: 15px;
+    font-weight: 400;
+    color: #18171a;
+    transition: color 0.2s ease;
+  }
+  .main-nav__list .dropdown a:hover {
+    color: #f75454;
+  }
+
+  /* --- Pages --- */
+  .mega {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    left: 0;
+    right: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    padding: 32px 40px;
+    max-height: calc(100vh - 160px);
+    overflow-y: auto;
+  }
+  .mega__title {
+    margin: 24px 0 12px;
+    font-size: 20px;
+    font-weight: 500;
+  }
+  .mega__title:first-child {
+    margin-top: 0;
+  }
+  .main-nav__list .mega a {
+    display: block;
+    padding: 6px 0;
+    font-size: 14px;
+    font-weight: 400;
+    color: #18171a;
+    transition: color 0.2s ease;
+  }
+  .main-nav__list .mega a:hover {
+    color: #f75454;
+  }
+  .main-nav__list .mega .mega__btn {
+    margin-top: 14px;
+    padding: 14px;
+    background: #18171a;
+    color: #fff;
+    text-align: center;
+    font-weight: 600;
+  }
+  .main-nav__list .mega .mega__btn--red {
+    margin-top: 22px;
+    background: #f75454;
+  }
+  .main-nav__list .mega .mega__btn:hover {
+    color: #fff;
+    opacity: 0.85;
+  }
+  .mega__promo {
+    display: none; /* ستون عکس فقط از ۱۰۲۴ */
+  }
+}
+
+@media (min-width: 1024px) {
+  .mega {
+    grid-template-columns: repeat(4, 1fr) 1.3fr;
+  }
+  .mega__promo {
+    display: block;
+    margin: -32px -40px -32px 0; /* تا لبهٔ پنل کشیده بشه */
+    padding: 32px 40px;
+    background: #f3f4f6;
+  }
+  .mega__promo-line1 {
+    font-size: 28px;
+    font-weight: 500;
+  }
+  .mega__promo-line2 {
+    font-size: 36px;
+    font-weight: 700;
+    color: #e0242c;
+  }
+  .main-nav__list .mega .mega__promo-link {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 14px;
+  }
+  .mega__promo img {
+    display: block;
+    width: 100%;
+    max-width: 260px;
+    margin-top: 24px;
+  }
+}
